@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2b8c4">
+<title>You found Gigabyte!</title>
+
+<script>
+  /* ====== EDIT THIS PART ====== */
+  const PHONE = "+15167125899";  // your number: +1, then 10 digits, no spaces or dashes
+  const EMAIL = "";              // optional; leave as "" to hide the email button
+  /* Her photo: upload photo.jpg next to this page. */
+  /* ============================ */
+</script>
+
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 28px 20px 40px;
+    background: #f2b8c4; color: #1f1b1e;
+    font: 18px/1.5 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  }
+  main { max-width: 420px; margin: 0 auto; text-align: center; }
+  .pic {
+    width: 210px; height: 210px; margin: 0 auto 20px; overflow: hidden;
+    border-radius: 50%; border: 6px solid #fffafa; background: #fffafa; position: relative;
+  }
+  .pic svg, .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  h1 { font-size: 36px; line-height: 1.1; margin: 0 0 10px; }
+  p { margin: 0 0 20px; }
+  a.btn {
+    display: block; padding: 17px; margin-bottom: 12px; border-radius: 16px;
+    font-size: 21px; font-weight: 700; text-decoration: none;
+    background: #fffafa; color: #1f1b1e;
+  }
+  a.btn.main { background: #1f1b1e; color: #fffafa; }
+  a.btn:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
+  #number { font-weight: 700; }
+  section { background: #fffafa; border-radius: 16px; padding: 18px 20px; text-align: left; margin-top: 24px; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  ul { margin: 0; padding-left: 20px; }
+  li + li { margin-top: 6px; }
+  #setup { background: #a3150c; color: #fff; padding: 12px; border-radius: 12px; font-weight: 700; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p id="setup" hidden>Not ready yet: add your phone number to this page.</p>
+
+  <div class="pic">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M45 95 48 38 88 66ZM155 95 154 50 142 46 112 66Z" fill="#1f1b1e"/>
+      <ellipse cx="100" cy="112" rx="62" ry="54" fill="#1f1b1e"/>
+      <path d="M100 82 78 128q-14 24 22 34 36-10 22-34Z" fill="#fff"/>
+      <circle cx="74" cy="108" r="10" fill="#b9b45a"/><circle cx="126" cy="108" r="10" fill="#b9b45a"/>
+      <circle cx="74" cy="108" r="5"/><circle cx="126" cy="108" r="5"/>
+      <path d="M93 126h14l-7 8Z" fill="#d9655a"/>
+      <path d="M100 134q-2 10-12 8M100 134q2 10 12 8" fill="none" stroke="#1f1b1e" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <img src="photo.jpg" alt="Gigabyte, a black and white tuxedo cat" onerror="this.remove()">
+  </div>
+
+  <h1>Hi, I'm Gigabyte!</h1>
+  <p>If I'm out on my own, I'm probably lost. Please contact my human.</p>
+
+  <a class="btn main" id="call">Call my human</a>
+  <a class="btn" id="text">Text my human</a>
+  <a class="btn" id="email" hidden>Email my human</a>
+  <p>Phone: <span id="number"></span></p>
+
+  <section>
+    <h2>While you wait</h2>
+    <ul>
+      <li>If I'm calm, please keep me somewhere quiet and closed in.</li>
+      <li>If I'm scared, don't chase me. Send a photo and tell my human where you saw me.</li>
+      <li>If I'm hurt, please call, then take me to the nearest vet.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Check it's me</h2>
+    <p style="margin:0">Young female tuxedo cat: black and white, short hair, green-gold eyes, and a black smudge by my nose. One of my ears has a flat tip, but I'm a pet, not a stray. I'm spayed and microchipped, so a vet or shelter can scan me.</p>
+  </section>
+</main>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const msg = "Hi! I found Gigabyte. We're at: ";
+  $("call").href = "tel:" + PHONE;
+  $("text").href = "sms:" + PHONE + "?&body=" + encodeURIComponent(msg);
+  $("number").textContent = PHONE.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3");
+  if (EMAIL) {
+    $("email").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("I found Gigabyte");
+    $("email").hidden = false;
+  }
+  $("setup").hidden = PHONE !== "+15555550123";
+</script>
+</body>
+</html>
